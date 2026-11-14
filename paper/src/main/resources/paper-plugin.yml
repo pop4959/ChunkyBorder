@@ -3,12 +3,32 @@ version: ${version}
 main: ${group}.chunkyborder.ChunkyBorderPaper
 api-version: 1.21.8
 folia-supported: true
-depend: [Chunky]
-softdepend: [dynmap, BlueMap, Pl3xMap, squaremap]
 load: POSTWORLD
 authors: [${author}]
 description: ${description}
 website: https://modrinth.com/plugin/chunkyborder
+dependencies:
+  server:
+    Chunky:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    dynmap:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    BlueMap:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    Pl3xMap:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    squaremap:
+      load: BEFORE
+      required: false
+      join-classpath: true
 permissions:
   chunkyborder.bypass.move:
     description: Bypass border movement checks
