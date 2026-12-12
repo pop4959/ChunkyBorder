@@ -2,6 +2,7 @@
 # build
 shadow = "9.6.1"
 neo-loom = "1.19.1"
+mod-publish = "04fb4ab"
 # common
 log4j = "2.14.1"
 gson = "2.10.1"
@@ -60,3 +61,4 @@ chunky-neoforge = { module = "org.popcraft:chunky-neoforge", version.ref = "chun
 [plugins]
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
 neo-loom = { id = "org.relativitymc.neo-loom", version.ref = "neo-loom" }
+mod-publish = { id = "me.modmuss50.mod-publish-plugin", version.ref = "mod-publish" }
