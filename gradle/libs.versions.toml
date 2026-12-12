@@ -1,12 +1,12 @@
 [versions]
 # build
 shadow = "9.6.1"
-neo-loom = "1.19.1"
+neo-loom = "1.19.5"
 mod-publish = "04fb4ab"
 # common
 log4j = "2.14.1"
 gson = "2.10.1"
-chunky = "1.5.116"
+chunky = "1.5.118"
 dynmap = "3.6"
 bluemap = "v2.6.2"
 squaremap = "1.2.4"
@@ -19,14 +19,14 @@ bstats = "3.2.1"
 paper-api = "26.3.build.186-stable"
 chunky-paper = "1.5.23"
 # minecraft
-minecraft = "26.3"
+minecraft = "26.4"
 # fabric
-fabric-loader = "0.18.5"
-fabric-api = "0.165.0+26.3"
+fabric-loader = "0.20.1"
+fabric-api = "0.169.3+26.4"
 # forge
-forge = "26.3-66.0.0"
+forge = "26.4-67.0.2"
 # neoforge
-neoforge = "26.3.0.0-beta"
+neoforge = "26.4.0.16-beta"
 
 [libraries]
 # common

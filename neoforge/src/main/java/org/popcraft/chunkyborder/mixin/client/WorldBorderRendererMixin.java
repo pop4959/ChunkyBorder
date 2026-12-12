@@ -1,5 +1,6 @@
 package org.popcraft.chunkyborder.mixin.client;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
@@ -9,14 +10,13 @@ import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.WorldBorderRenderer;
 import net.minecraft.client.renderer.oit.OitStage;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.state.level.WorldBorderRenderState;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
@@ -56,7 +56,7 @@ public class WorldBorderRendererMixin {
     @Unique
     private List<BorderGeometry.Wall> chunkyborder$walls = List.of();
     @Unique
-    private AbstractTexture chunkyborder$texture;
+    private TextureHandle chunkyborder$texture;
     @Unique
     private GpuBuffer chunkyborder$worldBorderBuffer;
 
@@ -115,7 +115,7 @@ public class WorldBorderRendererMixin {
         if (distanceToBorder < renderDistance && distanceToBorder > -renderDistance) {
             state.alpha = 1.0 - distanceToBorder / renderDistance;
             state.alpha = Math.pow(state.alpha, 4.0);
-            state.alpha = Mth.clamp(state.alpha, 0.0, 1.0);
+            state.alpha = Math.clamp(state.alpha, 0.0, 1.0);
             state.tint = BorderColor.getColor();
         } else {
             state.alpha = 0.0;
@@ -144,34 +144,17 @@ public class WorldBorderRendererMixin {
     }
 
     @Inject(method = "render", at = @At("HEAD"), cancellable = true)
-    private void render(final WorldBorderRenderState state, final RenderPass renderPass, final Vec3 pos, final double renderDistance, final CallbackInfo ci) {
+    private void render(final WorldBorderRenderState state, final RenderPass renderPass, final Vec3 pos, final double renderDistance, final OitStage oitStage, final CallbackInfo ci) {
         if (this.chunkyborder$borderShape == null) {
             return;
         }
         ci.cancel();
         if (!(state.alpha <= 0.0) && this.chunkyborder$texture != null && !this.chunkyborder$walls.isEmpty()) {
-            final RenderPipeline renderPipeline = RenderPipelines.WORLD_BORDER;
+            final RenderPipeline renderPipeline = RenderPipelines.worldBorder(oitStage);
             final RenderSystem.AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
             final GpuBuffer indexBuffer = indices.getBuffer();
             final GpuBufferSlice dynamicTransforms = this.chunkyborder$prepareDynamicTransforms(state, pos);
-            renderPass.setPipeline(RenderSystem.getCompiledPipeline(renderPipeline));
-            this.chunkyborder$prepareRenderPass(renderPass, dynamicTransforms, indexBuffer, indices, this.chunkyborder$texture);
-            this.chunkyborder$draw(renderDistance, pos.x, pos.z, indexBuffer, indices, renderPass);
-        }
-    }
-
-    @Inject(method = "renderOit", at = @At("HEAD"), cancellable = true)
-    private void renderOit(final WorldBorderRenderState state, final Vec3 pos, final double renderDistance, final OitStage stage, final RenderPass renderPass, final CallbackInfo ci) {
-        if (this.chunkyborder$borderShape == null) {
-            return;
-        }
-        ci.cancel();
-        if (!(state.alpha <= 0.0) && this.chunkyborder$texture != null && !this.chunkyborder$walls.isEmpty()) {
-            final RenderSystem.AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
-            final GpuBuffer indexBuffer = indices.getBuffer();
-            final GpuBufferSlice dynamicTransforms = this.chunkyborder$prepareDynamicTransforms(state, pos);
-            final RenderPipeline renderPipeline = RenderPipelines.OIT_WORLD_BORDER.getPipeline(stage);
-            renderPass.setPipeline(RenderSystem.getCompiledPipeline(renderPipeline));
+            renderPass.setPipeline(RenderSystem.getCompiledPipeline(renderPipeline, renderPass.activeSubpass()));
             this.chunkyborder$prepareRenderPass(renderPass, dynamicTransforms, indexBuffer, indices, this.chunkyborder$texture);
             this.chunkyborder$draw(renderDistance, pos.x, pos.z, indexBuffer, indices, renderPass);
         }
@@ -187,11 +170,11 @@ public class WorldBorderRendererMixin {
     }
 
     @Unique
-    private void chunkyborder$prepareRenderPass(final RenderPass renderPass, final GpuBufferSlice dynamicTransforms, final GpuBuffer indexBuffer, final RenderSystem.AutoStorageIndexBuffer indices, final AbstractTexture abstractTexture) {
+    private void chunkyborder$prepareRenderPass(final RenderPass renderPass, final GpuBufferSlice dynamicTransforms, final GpuBuffer indexBuffer, final RenderSystem.AutoStorageIndexBuffer indices, final TextureHandle textureHandle) {
         RenderSystem.bindDefaultUniforms(renderPass);
         renderPass.setUniform("DynamicTransforms", dynamicTransforms);
         renderPass.setIndexBuffer(indexBuffer, indices.type());
-        renderPass.setUniform("Sampler0", abstractTexture.getTextureView(), abstractTexture.getSampler());
+        renderPass.setUniform("Sampler0", textureHandle.textureView(), textureHandle.sampler());
         renderPass.setVertexBuffer(0, this.chunkyborder$worldBorderBuffer.slice());
     }
 
@@ -205,11 +188,13 @@ public class WorldBorderRendererMixin {
             if (visible && first < 0) {
                 first = i;
             } else if (!visible && first >= 0) {
-                draws.add(new RenderPass.Draw<>(0, this.chunkyborder$worldBorderBuffer, indexBuffer, indices.type(), 6 * first, 6 * (i - first), 0));
+                draws.add(new RenderPass.Draw<>(6 * first, 6 * (i - first), 0));
                 first = -1;
             }
         }
-        renderPass.drawMultipleIndexed(draws, null, null, Collections.emptyList(), (WorldBorderRenderer) (Object) this);
+        renderPass.setVertexBuffer(0, this.chunkyborder$worldBorderBuffer.slice());
+        renderPass.setIndexBuffer(indexBuffer, indices.type());
+        renderPass.drawMultipleIndexed(draws, Collections.emptyList(), (WorldBorderRenderer) (Object) this);
         renderPass.popDebugGroup();
     }
 
