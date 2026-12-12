@@ -1,7 +1,7 @@
 plugins {
     id("java-library")
     id("maven-publish")
-    id("com.gradleup.shadow") version "9.6.1"
+    alias(libs.plugins.shadow)
 }
 
 val buildNumber = commitsSinceLastTag()
@@ -20,9 +20,9 @@ subprojects {
     }
 
     dependencies {
-        compileOnly("org.apache.logging.log4j:log4j-api:2.14.1")
-        compileOnly("com.google.code.gson:gson:2.10.1")
-        compileOnly("org.popcraft:chunky-common:${project.property("target")}")
+        compileOnly(rootProject.libs.log4j.api)
+        compileOnly(rootProject.libs.gson)
+        compileOnly(rootProject.libs.chunky.common)
     }
 
     java {

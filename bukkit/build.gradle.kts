@@ -10,14 +10,14 @@ repositories {
 }
 
 dependencies {
-    compileOnly("org.spigotmc:spigot-api:1.21.2-R0.1-SNAPSHOT")
-    compileOnly("org.popcraft:chunky-bukkit:1.5.23")
-    compileOnly("org.popcraft:chunky-paperlib:1.5.23")
-    compileOnly("us.dynmap:DynmapCoreAPI:${project.property("target_dynmap")}")
-    compileOnly("com.github.BlueMap-Minecraft:BlueMapAPI:${project.property("target_bluemap")}")
-    compileOnly("xyz.jpenilla:squaremap-api:${project.property("target_squaremap")}")
-    compileOnly("maven.modrinth:pl3xmap:${project.property("target_pl3xmap")}")
-    implementation("org.bstats:bstats-bukkit:3.2.1")
+    compileOnly(libs.spigot.api)
+    compileOnly(libs.chunky.bukkit)
+    compileOnly(libs.chunky.paperlib)
+    compileOnly(libs.dynmap)
+    compileOnly(libs.bluemap)
+    compileOnly(libs.squaremap)
+    compileOnly(libs.pl3xmap)
+    implementation(libs.bstats.bukkit)
     implementation(project(":chunkyborder-common"))
 }
 

@@ -1,0 +1,62 @@
+[versions]
+# build
+shadow = "9.6.1"
+neo-loom = "1.19.1"
+# common
+log4j = "2.14.1"
+gson = "2.10.1"
+chunky = "1.5.3"
+dynmap = "3.6"
+bluemap = "v2.6.2"
+squaremap = "1.2.4"
+pl3xmap = "1.20.6-493"
+# bukkit
+spigot-api = "1.21.2-R0.1-SNAPSHOT"
+chunky-bukkit = "1.5.23"
+bstats = "3.2.1"
+# paper
+paper-api = "26.3.build.186-stable"
+chunky-paper = "1.5.23"
+# minecraft
+minecraft = "26.3"
+# fabric
+fabric-loader = "0.18.5"
+fabric-api = "0.165.0+26.3"
+# forge
+forge = "26.3-66.0.0"
+# neoforge
+neoforge = "26.3.0.0-beta"
+
+[libraries]
+# common
+log4j-api = { module = "org.apache.logging.log4j:log4j-api", version.ref = "log4j" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+chunky-common = { module = "org.popcraft:chunky-common", version.ref = "chunky" }
+dynmap = { module = "us.dynmap:DynmapCoreAPI", version.ref = "dynmap" }
+bluemap = { module = "com.github.BlueMap-Minecraft:BlueMapAPI", version.ref = "bluemap" }
+squaremap = { module = "xyz.jpenilla:squaremap-api", version.ref = "squaremap" }
+pl3xmap = { module = "maven.modrinth:pl3xmap", version.ref = "pl3xmap" }
+# bukkit
+spigot-api = { module = "org.spigotmc:spigot-api", version.ref = "spigot-api" }
+chunky-bukkit = { module = "org.popcraft:chunky-bukkit", version.ref = "chunky-bukkit" }
+chunky-paperlib = { module = "org.popcraft:chunky-paperlib", version.ref = "chunky-bukkit" }
+bstats-bukkit = { module = "org.bstats:bstats-bukkit", version.ref = "bstats" }
+# paper
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper-api" }
+chunky-paper = { module = "org.popcraft:chunky-paper", version.ref = "chunky-paper" }
+# minecraft
+minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
+# fabric
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
+chunky-fabric = { module = "org.popcraft:chunky-fabric", version.ref = "chunky" }
+# forge
+forge = { module = "net.minecraftforge:forge", version.ref = "forge" }
+chunky-forge = { module = "org.popcraft:chunky-forge", version.ref = "chunky" }
+# neoforge
+neoforge = { module = "net.neoforged:neoforge", version.ref = "neoforge" }
+chunky-neoforge = { module = "org.popcraft:chunky-neoforge", version.ref = "chunky" }
+
+[plugins]
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+neo-loom = { id = "org.relativitymc.neo-loom", version.ref = "neo-loom" }

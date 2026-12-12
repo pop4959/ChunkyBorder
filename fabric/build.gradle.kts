@@ -1,5 +1,5 @@
 plugins {
-    id("org.relativitymc.neo-loom") version "1.19.1"
+    alias(libs.plugins.neo.loom)
 }
 
 val shade = configurations.create("shade")
@@ -14,14 +14,14 @@ repositories {
 }
 
 dependencies {
-    minecraft("com.mojang:minecraft:26.3")
-    implementation("net.fabricmc:fabric-loader:0.18.5")
-    implementation("net.fabricmc.fabric-api:fabric-api:0.165.0+26.3")
-    implementation("org.popcraft:chunky-fabric:${project.property("target")}")
-    compileOnly("us.dynmap:DynmapCoreAPI:${project.property("target_dynmap")}")
-    compileOnly("com.github.BlueMap-Minecraft:BlueMapAPI:${project.property("target_bluemap")}")
-    compileOnly("xyz.jpenilla:squaremap-api:${project.property("target_squaremap")}")
-    compileOnly("maven.modrinth:pl3xmap:${project.property("target_pl3xmap")}")
+    minecraft(libs.minecraft)
+    implementation(libs.fabric.loader)
+    implementation(libs.fabric.api)
+    implementation(libs.chunky.fabric)
+    compileOnly(libs.dynmap)
+    compileOnly(libs.bluemap)
+    compileOnly(libs.squaremap)
+    compileOnly(libs.pl3xmap)
     implementation(project(":chunkyborder-common"))
     shade(project(":chunkyborder-common"))
 }
@@ -41,7 +41,7 @@ tasks {
             "description" to project.property("description")!!,
             "author" to project.property("author")!!,
             "github" to project.property("github")!!,
-            "target" to project.property("target")!!
+            "target" to libs.versions.chunky.asProvider().get()
         )
         inputs.properties(properties)
         filesMatching("fabric.mod.json") {
