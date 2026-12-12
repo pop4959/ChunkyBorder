@@ -2,6 +2,7 @@ package org.popcraft.chunkyborder;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
 import org.popcraft.chunkyborder.platform.Config;
 
 import java.io.IOException;
@@ -150,8 +151,11 @@ public class FabricConfig implements Config {
             save();
         }
         try (final Reader reader = Files.newBufferedReader(savePath)) {
-            configModel = GSON.fromJson(reader, ConfigModel.class);
-        } catch (IOException e) {
+            final ConfigModel loaded = GSON.fromJson(reader, ConfigModel.class);
+            if (loaded != null) {
+                configModel = loaded;
+            }
+        } catch (IOException | JsonParseException e) {
             e.printStackTrace();
         }
     }

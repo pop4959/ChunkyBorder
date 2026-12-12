@@ -2,6 +2,7 @@ package org.popcraft.chunkyborder;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -322,7 +323,7 @@ public class ChunkyBorder {
             if (loadedBorders != null) {
                 return loadedBorders;
             }
-        } catch (IOException e) {
+        } catch (IOException | JsonParseException e) {
             LOGGER.warn(() -> translate(TranslationKey.BORDER_LOAD_FAILED));
         }
         return new HashMap<>();
