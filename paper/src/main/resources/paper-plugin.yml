@@ -1,7 +1,7 @@
 name: ChunkyBorder
 version: ${version}
 main: ${group}.chunkyborder.ChunkyBorderPaper
-api-version: 1.21.8
+api-version: 1.21.10
 folia-supported: true
 load: POSTWORLD
 authors: [${author}]
