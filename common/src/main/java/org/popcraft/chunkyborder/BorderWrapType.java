@@ -1,5 +1,7 @@
 package org.popcraft.chunkyborder;
 
+import java.util.Locale;
+
 public enum BorderWrapType {
     NONE,
     DEFAULT,
@@ -13,7 +15,7 @@ public enum BorderWrapType {
         if (type == null) {
             return NONE;
         }
-        final String typeUpper = type.toUpperCase();
+        final String typeUpper = type.toUpperCase(Locale.ROOT);
         return switch (typeUpper) {
             case "TRUE" -> DEFAULT;
             case "FALSE" -> NONE;

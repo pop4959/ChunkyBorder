@@ -62,6 +62,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
@@ -175,7 +176,7 @@ public final class ChunkyBorderPaper extends JavaPlugin implements Listener {
             final Map<String, Integer> map = new HashMap<>();
             if (borders != null) {
                 borders.values().forEach(border -> {
-                    final String shape = border.getShape().toLowerCase();
+                    final String shape = border.getShape().toLowerCase(Locale.ROOT);
                     map.put(shape, map.getOrDefault(shape, 0) + 1);
                 });
             }
@@ -185,7 +186,7 @@ public final class ChunkyBorderPaper extends JavaPlugin implements Listener {
             final Map<String, Integer> map = new HashMap<>();
             if (borders != null) {
                 borders.values().forEach(border -> {
-                    final String wrap = border.getWrap().toLowerCase();
+                    final String wrap = border.getWrap().toLowerCase(Locale.ROOT);
                     map.put(wrap, map.getOrDefault(wrap, 0) + 1);
                 });
             }

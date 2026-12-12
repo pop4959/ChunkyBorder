@@ -6,6 +6,7 @@ import org.popcraft.chunky.shape.ShapeFactory;
 import org.popcraft.chunkyborder.api.Border;
 
 import java.io.Serializable;
+import java.util.Locale;
 
 public class BorderData implements Serializable {
     private String world;
@@ -76,11 +77,11 @@ public class BorderData implements Serializable {
     }
 
     public String getWrap() {
-        return BorderWrapType.fromString(wrap).name().toLowerCase();
+        return BorderWrapType.fromString(wrap).name().toLowerCase(Locale.ROOT);
     }
 
     public void setWrap(final String wrap) {
-        this.wrap = BorderWrapType.fromString(wrap).name().toLowerCase();
+        this.wrap = BorderWrapType.fromString(wrap).name().toLowerCase(Locale.ROOT);
     }
 
     public BorderWrapType getWrapType() {
@@ -91,7 +92,7 @@ public class BorderData implements Serializable {
         if (border == null) {
             this.border = ShapeFactory.getShape(asSelection().build(), false);
             this.shape = border.name();
-            this.wrap = BorderWrapType.fromString(wrap).name().toLowerCase();
+            this.wrap = BorderWrapType.fromString(wrap).name().toLowerCase(Locale.ROOT);
         }
         return border;
     }

@@ -9,6 +9,7 @@ import org.popcraft.chunkyborder.ChunkyBorder;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public class BorderCommand implements ChunkyCommand {
@@ -27,7 +28,7 @@ public class BorderCommand implements ChunkyCommand {
     @Override
     public void execute(final Sender sender, final CommandArguments arguments) {
         final ChunkyCommand subCommand = arguments.next()
-                .map(String::toLowerCase)
+                .map(value -> value.toLowerCase(Locale.ROOT))
                 .map(subCommands::get)
                 .orElse(null);
         if (subCommand == null) {
@@ -44,7 +45,7 @@ public class BorderCommand implements ChunkyCommand {
             suggestions.addAll(subCommands.keySet());
         } else if (arguments.size() > 1) {
             arguments.next()
-                    .map(String::toLowerCase)
+                    .map(value -> value.toLowerCase(Locale.ROOT))
                     .map(subCommands::get)
                     .ifPresent(subCommand -> suggestions.addAll(subCommand.suggestions(arguments)));
         }

@@ -12,6 +12,7 @@ import org.popcraft.chunkyborder.ChunkyBorder;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import static org.popcraft.chunky.util.Translator.translate;
@@ -33,7 +34,7 @@ public class WrapCommand implements ChunkyCommand {
             final BorderWrapType wrap = arguments.next().map(BorderWrapType::fromString).orElse(BorderWrapType.NONE);
             chunkyBorder.setWrap(currentBorder, wrap);
             sender.sendMessagePrefixed(TranslationKey.FORMAT_BORDER_WRAP,
-                    translate("wrap_%s".formatted(wrap.toString().toLowerCase())),
+                    translate("wrap_%s".formatted(wrap.toString().toLowerCase(Locale.ROOT))),
                     world.getName()
             );
         } else {
@@ -46,7 +47,7 @@ public class WrapCommand implements ChunkyCommand {
         if (commandArguments.size() == 2) {
             final List<String> suggestions = new ArrayList<>();
             for (final BorderWrapType wrapType : BorderWrapType.values()) {
-                suggestions.add(wrapType.name().toLowerCase());
+                suggestions.add(wrapType.name().toLowerCase(Locale.ROOT));
             }
             return suggestions;
         }
