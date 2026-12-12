@@ -6,7 +6,7 @@ mod-publish = "04fb4ab"
 # common
 log4j = "2.14.1"
 gson = "2.10.1"
-chunky = "1.5.3"
+chunky = "1.5.116"
 dynmap = "3.6"
 bluemap = "v2.6.2"
 squaremap = "1.2.4"

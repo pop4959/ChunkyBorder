@@ -28,4 +28,6 @@ public interface ChunkyBorderAPI {
     void onBorderChange(final Consumer<BorderChangeEvent> listener);
 
     void onBorderRedirect(final Consumer<BorderRedirectEvent> listener);
+
+    void removeListener(final Consumer<?> listener);
 }

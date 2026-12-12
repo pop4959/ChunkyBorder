@@ -93,4 +93,9 @@ public class ChunkyBorderAPIImpl implements ChunkyBorderAPI {
     public void onBorderRedirect(final Consumer<BorderRedirectEvent> listener) {
         chunkyBorder.getChunky().getEventBus().subscribe(BorderRedirectEvent.class, listener);
     }
+
+    @Override
+    public void removeListener(final Consumer<?> listener) {
+        chunkyBorder.getChunky().getEventBus().unsubscribe(listener);
+    }
 }
