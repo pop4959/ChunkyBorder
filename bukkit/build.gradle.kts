@@ -31,18 +31,6 @@ tasks {
     withType<JavaCompile> {
         options.release = 25
     }
-    processResources {
-        val properties = mapOf(
-            "version" to project.version,
-            "group" to project.group,
-            "author" to project.property("author")!!,
-            "description" to project.property("description")!!
-        )
-        inputs.properties(properties)
-        filesMatching("plugin.yml") {
-            expand(properties)
-        }
-    }
     shadowJar {
         minimize()
         relocate("org.bstats", "${project.group}.${rootProject.name}.lib.bstats")
